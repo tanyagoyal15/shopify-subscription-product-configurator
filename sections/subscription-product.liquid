@@ -1,0 +1,54 @@
+{{ 'subscription-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'subscription-product.js' | asset_url }}" defer></script>
+
+<div class="subscription-product" data-subscription-product>
+
+    {% comment %} Product Media {% endcomment %}
+    <div class="subscription-product__media">
+        {% comment %} MEDIA HERE {% endcomment %}
+        {% comment %} {% render 'product-media-gallery', product: product %} {% endcomment %}
+    </div>
+
+    {% comment %} Product Info {% endcomment %}
+
+    <div class="subscription-product__info">
+        <h1 class="subscription-product__title">{{ product.title }}</h1>
+
+        {% comment %} MODE TOGGLE {% endcomment %}
+         {% render 'subscription-mode-toggle' %}
+
+         {% comment %} {%  FLAVOR SELECTION %} {% endcomment %}
+         {% render 'subscription-flavor-selector' %}
+
+         {% comment %} {%  PRICE %} {% endcomment %}
+         {% render 'subscription-pricing', product: product %}
+
+         <!-- WHAT'S INCLUDED -->
+         {% render 'subscription-includes', product: product %}
+
+         {% comment %} {%  ADD TO CART %} {% endcomment %}
+         {% render 'subscription-add-to-cart' %}
+
+    </div>
+</div>
+
+
+<script>
+    window.subscriptionProduct = {
+        variants: {{ product.variants | json }},
+        metafields : {{ product.metafields.custom | json }},
+        defaultVariants : {{ product.selected_or_first_available_variant | json }}
+    }
+</script>
+
+{% schema %}
+{
+  "name": "Subscription Product",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Subscription Product"
+    }
+  ]
+}
+{% endschema %}
